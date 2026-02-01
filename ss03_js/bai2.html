@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      let bookReturn = +prompt("Hôm nay có bao nhiêu lượt trả sách?");
+      let donate = 0;
+      if (bookReturn <= 0) {
+        console.log("Số lượt trả không hợp lệ!");
+      } else {
+        for (let i = 0; i < bookReturn; i++) {
+          prompt("Tên người trả: ");
+          prompt("Tên sách: ");
+          let bookBorrow;
+          do {
+            bookBorrow = +prompt("Số ngày đã mượn: ");
+            if (bookBorrow < 1) {
+              console.log("Ngày mượn không hợp lệ, Xin vui lòng nhập lại !");
+            }
+          } while (bookBorrow < 1);
+          if (bookBorrow <= 14) {
+            console.log("Trả đúng hạn");
+          } else if (bookBorrow > 14 && bookBorrow <= 21) {
+            console.log("Trả muộn nhẹ, phạt nhắc nhở");
+          } else {
+            console.log("Quá hạn nnghiêm trọng, cần ghi biên bản phạt");
+          }
+          if (bookBorrow >= 15) {
+            donate++;
+          }
+        }
+        console.log("Tổng số lượt trả sách là: ", bookReturn);
+        console.log("Số lượt trả muộn (>=15 ngày): ", donate);
+      }
+    </script>
+  </body>
+</html>

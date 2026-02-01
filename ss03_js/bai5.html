@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      let totalProcessedRequests = 0;
+      let successfulRequests = 0;
+      let rejectedRequests = 0;
+      let pendingRequests = 0;
+
+      while (true) {
+        let hasRequest = prompt("Co yeu cau dat muon moi khong yes no");
+
+        if (hasRequest === "no") {
+          console.log("Ket thuc ca lam viec in bao cao tong hop");
+          break;
+        }
+
+        if (hasRequest === "yes") {
+          let readerName = prompt("Nhap ten ban doc");
+          let bookCode = prompt("Nhap ma sach dat truoc");
+          let bookTitle = prompt("Nhap ten sach");
+          let waitingDays = Number(prompt("So ngay du kien cho"));
+
+          let priorityLevel = Number(
+            prompt(
+              "Nhap muc uu tien 1 sinh vien 2 giang vien nghien cuu 3 nhan vien thu vien",
+            ),
+          );
+
+          if (waitingDays > 45) {
+            console.log("Tu choi thoi gian cho qua lau");
+            rejectedRequests++;
+            totalProcessedRequests++;
+          } else if (priorityLevel === 3) {
+            console.log("Dat truoc thanh cong uu tien cao nhat");
+            successfulRequests++;
+            totalProcessedRequests++;
+          } else if (priorityLevel === 2 && waitingDays <= 30) {
+            console.log("Dat truoc thanh cong uu tien giang vien nghien cuu");
+            successfulRequests++;
+            totalProcessedRequests++;
+          } else if (priorityLevel === 1 && waitingDays <= 21) {
+            console.log("Dat truoc thanh cong");
+            successfulRequests++;
+            totalProcessedRequests++;
+          } else if (priorityLevel === 1 || priorityLevel === 2) {
+            console.log("Dat truoc tam thoi cho xet duyet");
+            pendingRequests++;
+            totalProcessedRequests++;
+          } else {
+            console.log("Muc uu tien khong hop le");
+          }
+        } else {
+          console.log("Vui long nhap yes hoac no");
+        }
+      }
+
+      console.log("===== BAO CAO TONG HOP =====");
+      console.log("Tong yeu cau da xu ly " + totalProcessedRequests);
+      console.log("So yeu cau thanh cong " + successfulRequests);
+      console.log("So yeu cau bi tu choi " + rejectedRequests);
+      console.log("So yeu cau cho xet duyet " + pendingRequests);
+    </script>
+  </body>
+</html>

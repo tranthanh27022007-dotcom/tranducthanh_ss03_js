@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      let bookBorrow = +prompt("Hôm nay có bao nhiêu lượt mượn sách: ");
+      if (bookBorrow <= 0) {
+        console.log("Số lượt mượn sách phải là một số nguyên dương! ");
+      } else {
+        for (let i = 0; i < bookBorrow; i++) {
+          prompt("Tên người mượn: ");
+          prompt("Tên sách mượn: ");
+          let borrowDay = +"Số ngày mượn (1 - 30): ";
+          if (borrowDay > 14 && borrowDay <= 30) {
+            console.log(
+              "Cảnh báo : Thời gian mượn vượt quy định (tối đa 14 ngày)",
+            );
+          } else if (borrowDay > 30 || borrowDay < 1) {
+            console.log("Số ngày mượn không hợp lệ (chỉ từ 1 đến 30 ngày)");
+          } else {
+            console.log("Mượn thành công !!!");
+          }
+        }
+      }
+      console.log("Tổng số lượt mượn trong ngày là: ", bookBorrow);
+    </script>
+  </body>
+</html>

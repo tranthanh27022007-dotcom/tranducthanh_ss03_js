@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      let tongSach = 0;
+      let tongSachMat = 0;
+      let hetHang = 0;
+
+      while (true) {
+        let request = prompt("Tiếp tục kiểm kê sách tiếp theo? (có/không)");
+
+        if (request === "không") {
+          console.log("Kết thúc và in thống kê");
+          break;
+        }
+
+        if (request !== "có") {
+          alert("Vui lòng nhập có hoặc không");
+          continue;
+        }
+
+        let bookCode;
+        do {
+          bookCode = prompt("Nhập mã sách (không được để trống)");
+        } while (!bookCode);
+
+        let bookName = prompt("Nhập tên sách");
+
+        let bookQuantity;
+        do {
+          bookQuantity = +prompt("Số lượng thực tế trong kho (số nguyên ≥ 0)");
+        } while (!Number.isInteger(bookQuantity) || bookQuantity < 0);
+
+        let bookCondition = +prompt("Tình trạng sách: 1(Bình thường), 2(Mất)");
+        if (bookCondition === 1) {
+          tongSach++;
+
+          if (bookQuantity === 0) {
+            console.log("Sách hết (vẫn còn trong hệ thống)");
+            hetHang++;
+          } else if (bookQuantity >= 10) {
+            console.log("Sách tồn kho nhiều");
+          } else {
+            console.log("Sách tồn kho bình thường");
+          }
+        } else if (bookCondition === 2) {
+          tongSach++;
+          console.log("Sách mất");
+          tongSachMat++;
+        } else {
+          alert("Tình trạng không hợp lệ, vui lòng nhập 1 hoặc 2!");
+        }
+      }
+
+      console.log("======= Báo cáo =======");
+      console.log(`Tổng số sách đã kiểm kê: ${tongSach} cuốn`);
+      console.log(`Số sách mất: ${tongSachMat} cuốn`);
+      console.log(`Số sách hết hàng: ${hetHang} cuốn`);
+    </script>
+  </body>
+</html>

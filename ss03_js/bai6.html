@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      let choice;
+      let feedback;
+
+      let totalFeedback = 0;
+      let seriousComplaint = 0;
+      let averageComplaints = 0;
+      let minorComplaint = 0;
+      let propose = 0;
+      let positiveFeedback = 0;
+
+      do {
+        choice = prompt("Co khieu nai hoac phan hoi moi tu ban doc khong");
+        if (choice === null) break;
+        choice = choice.trim().toLowerCase();
+
+        if (choice !== "co" && choice !== "khong") {
+          console.log("Chi duoc chon co hoac khong vui long nhap lai");
+          continue;
+        }
+
+        if (choice === "khong") {
+          console.log("Thoat chuong trinh");
+          break;
+        }
+
+        let fullName;
+        do {
+          fullName = prompt("Ten ban doc");
+          if (fullName === "" || fullName === null) {
+            console.log("Ten ban doc khong duoc de trong");
+          }
+        } while (fullName === "" || fullName === null);
+
+        let codeBook = prompt("Ma the ban doc neu co");
+
+        do {
+          feedback = Number(
+            prompt("Loai phan hoi 1 khieu nai 2 de xuat 3 tich cuc"),
+          );
+          if (feedback !== 1 && feedback !== 2 && feedback !== 3) {
+            console.log("Chi duoc nhap 1 2 hoac 3");
+          }
+        } while (feedback !== 1 && feedback !== 2 && feedback !== 3);
+
+        let level = 0;
+
+        if (feedback === 1) {
+          do {
+            level = Number(
+              prompt("Muc do nghiem trong 1 nhe 2 trung binh 3 nghiem trong"),
+            );
+            if (level !== 1 && level !== 2 && level !== 3) {
+              console.log("Chi duoc nhap 1 2 hoac 3");
+            }
+          } while (level !== 1 && level !== 2 && level !== 3);
+
+          let content = prompt("Noi dung khieu nai");
+        }
+
+        totalFeedback++;
+
+        if (feedback === 1 && level === 3) {
+          console.log("Chuyen ngay len lanh dao khieu nai nghiem trong");
+          seriousComplaint++;
+        } else if (feedback === 1 && level === 2) {
+          console.log("Ghi nhan va xu ly trong ngay khieu nai trung binh");
+          averageComplaints++;
+        } else if (feedback === 1 && level === 1) {
+          console.log("Xu ly ngay tai quay khieu nai nhe");
+          minorComplaint++;
+        } else if (feedback === 2) {
+          console.log("Cam on de xuat da duoc ghi nhan");
+          propose++;
+        } else {
+          console.log("Cam on ban da phan hoi tich cuc");
+          positiveFeedback++;
+        }
+      } while (true);
+
+      console.log("===== BAO CAO TONG HOP =====");
+      console.log("Tong so phan hoi da xu ly " + totalFeedback);
+      console.log("So khieu nai nghiem trong " + seriousComplaint);
+      console.log("So khieu nai trung binh " + averageComplaints);
+      console.log("So khieu nai nhe " + minorComplaint);
+      console.log("So de xuat cai thien " + propose);
+      console.log("So phan hoi tich cuc " + positiveFeedback);
+    </script>
+  </body>
+</html>
